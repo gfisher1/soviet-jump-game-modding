@@ -32,8 +32,8 @@ examples/assets/game/
 ```
 
 They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
-exporter is in this repo at [`tools/export_textures.py`](../../REDACTED)
-(the private RE repo) and works like this:
+exporter lives in the private RE repo (`REDACTED`, `tools/`) and works
+like this:
 
 ```python
 import UnityPy
