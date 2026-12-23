@@ -31,8 +31,21 @@ patching the game itself. That keeps mods from colliding.
 
 - [`docs/CREATING-MODS.md`](docs/CREATING-MODS.md) — the full breakdown
 - [`docs/API.md`](docs/API.md) — using the SJG mod API
+- [`docs/ASSETS.md`](docs/ASSETS.md) — the game's assets, and how to swap them
+- [`docs/CHARACTERS.md`](docs/CHARACTERS.md) — characters & skins (sprite format)
+- [`docs/MAPS.md`](docs/MAPS.md) — maps & biomes (tilesets)
+- [`docs/ABILITIES.md`](docs/ABILITIES.md) — abilities & powerups
 - [`docs/THUNDERSTORE.md`](docs/THUNDERSTORE.md) — packaging & publishing
 - [`docs/EXAMPLES.md`](docs/EXAMPLES.md) — worked examples (menu, map, character, game mode)
+
+## Example assets
+
+- [`examples/assets/game/`](examples/assets/game/) — the game's own extracted
+  sprites/tilesets, used **for documentation only**
+- [`examples/assets/kenney/`](examples/assets/kenney/) — Kenney's CC0 Platformer
+  Characters, as source art to build your own
+- [`examples/tools/make_character_sheet.py`](examples/tools/make_character_sheet.py)
+  — converts individual poses into the game's 32×32 sprite sheets
 
 ## Skills
 

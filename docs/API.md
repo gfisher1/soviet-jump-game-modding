@@ -28,6 +28,7 @@ protected virtual void OnWallSpawn() { }
 | `SjgApi.Game` | `GameApi` | live game accessors |
 | `SjgApi.Events` | `EventBus` | subscribe / publish |
 | `SjgApi.Content` | `ContentRegistry` | register content |
+| `SjgApi.Assets` | `AssetApi` | load AssetBundles |
 | `SjgApi.Ready` | `bool` | API finished loading |
 | `SjgApi.Info/Warn/Error` | | log helpers |
 
@@ -70,6 +71,18 @@ SjgApi.Content.RegisterGameMode(GameModeDef);
 ```
 
 Registries are `Dictionary<string, …>` keyed by `Id`. Registration is idempotent.
+
+## `AssetApi` (`SjgApi.Assets`)
+
+```csharp
+var bundle = SjgApi.Assets.Load("mycharacter.bundle");
+var skin   = bundle.LoadAsset<PlayerSkinAsset>("mycharacter");
+bundle.Unload();
+```
+
+`AssetBundleHandle` exposes `LoadAsset<T>`, `LoadAll<T>` and `Unload`. The API keeps
+a reference to each loaded bundle so it is not collected while in use. Bundles must
+be built for **Unity 2019.4.10f1**.
 
 ## `ReflectionHelper` (`Sjg.Api.ReflectionHelper`)
 

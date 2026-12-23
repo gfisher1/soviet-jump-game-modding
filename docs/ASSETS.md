@@ -1,0 +1,121 @@
+# Assets
+
+How *Soviet Jump Game* stores its art, how to look at the game's own assets, and
+how to swap in your own.
+
+## 1. Where the art lives
+
+The game is a Unity 2019.4.10f1 build. All art is packed into the Unity asset
+files under `SovietJumpGame_Data/`:
+
+```
+SovietJumpGame_Data/
+  resources.assets
+  sharedassets*.assets
+  *.assets
+```
+
+Textures, sprites, animation clips and prefabs are Unity objects inside those
+files. There is no loose `.png` art in the shipped build.
+
+## 2. Reading the game's own assets
+
+The extracted copies used throughout these docs live in
+[`examples/assets/game/`](../examples/assets/game/):
+
+```
+examples/assets/game/
+  skinny/      35 sheets  - the default character
+  gopnik/      35 sheets  - a second character
+  matryoshka/  21 sheets  - a third
+  biomes/      bunker_spritesheet.png (256x128), streets_spritesheet.png (128x128)
+```
+
+They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
+exporter is in this repo at [`tools/export_textures.py`](../../REDACTED)
+(the private RE repo) and works like this:
+
+```python
+import UnityPy
+env = UnityPy.load("SovietJumpGame_Data")          # the whole data folder
+for obj in env.objects:
+    if obj.type.name == "Texture2D":
+        d = obj.read()
+        if d.m_Name.startswith("skinny"):          # filter by name
+            d.image.save(f"out/{d.m_Name}.png")    # decode to PNG
+```
+
+Run it with:
+
+```sh
+uv run --with UnityPy python3 export_textures.py out/ skinny
+```
+
+`UnityPy` can also read `Sprite` rects, `AnimationClip`s and `MonoBehaviour`
+fields, which is how the sheet sizes and the `PlayerSkinAsset` layout in
+[`CHARACTERS.md`](CHARACTERS.md) were measured.
+
+## 3. The asset types you will touch
+
+| Unity type | What it is | Example in the game |
+| --- | --- | --- |
+| `Texture2D` | the raw image | `skinny_idle_small` (192×32) |
+| `Sprite` | a rect slice of a texture | `skinny_idle_small_0` (32×32) |
+| `AnimationClip` | a keyframed sprite sequence | `SkinnyIdle` |
+| `AnimatorOverrideController` | swaps clips on a base controller | a skin's Small/Super controller |
+| `ScriptableObject` | data asset | `PlayerSkinAsset`, `BiomeAsset` |
+| `Prefab` / `GameObject` | scene objects | biome prefabs, player prefab |
+| `Tilemap` | grid of tile sprites | biome platforms |
+
+## 4. Swapping an asset
+
+Every swap follows the same shape:
+
+1. **Copy the game asset** as a template (keep its size and layout).
+2. **Edit it** — repaint pixels, keep the grid/slice settings.
+3. **Rebuild** it in Unity 2019.4.10f1 and pack it into an **AssetBundle**.
+4. **Register** it at runtime through the API.
+
+### Characters
+
+See [`CHARACTERS.md`](CHARACTERS.md) — 32×32 horizontal sheets, one per animation
+per form. The game's `skinny` sheets are the template.
+
+### Maps / biomes
+
+See [`MAPS.md`](MAPS.md) — biome tilesets (e.g. Bunker 256×128), sliced by the
+`Tilemap`.
+
+### Palettes
+
+Characters and biomes are recoloured by a **32×32 palette texture** rather than by
+separate art. To recolour without new sprites, replace the palette only.
+
+## 5. Loading a bundle at runtime
+
+```csharp
+protected override void OnLoad()
+{
+    var bundle = SjgApi.Assets.Load("myassets.bundle");
+    var skin   = bundle.LoadAsset<PlayerSkinAsset>("mycharacter");
+    var tiles  = bundle.LoadAsset<Texture2D>("mybunker");
+    SjgApi.Content.RegisterCharacter(new CharacterDef { Id = "mycharacter", Skin = skin });
+}
+```
+
+`SjgApi.Assets.Load` wraps `AssetBundle.LoadFromFile` and keeps a handle so the
+bundle is not unloaded while in use. Bundles must be built for **Unity
+2019.4.10f1** — a bundle from another Unity version will not load.
+
+## 6. Rules of thumb
+
+- **Match the original dimensions and slice grid.** The game slices sprites by
+  fixed rects; a different size breaks the animation.
+- **Keep art palette-friendly.** Sprites are recoloured from a palette texture, so
+  flat, readable tones work best.
+- **One bundle per feature.** Ship your character/map as its own bundle so it can
+  be loaded and unloaded independently.
+- **Don't ship the game's own art.** The files in `examples/assets/game/` are the
+  game's property, included here **for documentation only**.
+- **Credit CC0 sources** (like Kenney's pack in `examples/assets/kenney/`) — it is
+  not required, but it is polite.
