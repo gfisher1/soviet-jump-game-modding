@@ -96,7 +96,11 @@ the safest option because it touches no counts or navigation.
 ## 4. Strategy B — add a real new button
 
 To add a genuinely new entry you extend the category by one and clone a button.
-Three small Harmony patches do it.
+Three small Harmony patches do it. This is the code in
+[`examples/menu-button/`](../examples/menu-button/), which was **verified in-game**
+(see the screenshot below).
+
+![The MY MOD button added to the main menu](../examples/menu-button/screenshot.png)
 
 ### Step 1 — make `TitleMain` one longer
 
@@ -123,30 +127,59 @@ static void Populate_Postfix(OptionsMenu __instance)
     var list = OptionsMenu.MenuItems[OptionsMenu.Categories.TitleMain];
     var item = list[list.Count - 1];            // the new slot (index 14)
     item.Style = OptionsMenu.MenuItem.ItemStyle.Button;
+    item.SetTitleFromEnum = false;              // index 14 has no enum name!
     item.TitleString = "MY MOD";
     item.CurrentButtonAction = () => SjgApi.Info("My button pressed!");
 
-    // Clone an existing TitleMain button so the entry is visible.
-    var template = __instance.TitleMainUI
-        .GetComponentsInChildren<OptionsButton>(true)
-        .FirstOrDefault(b => b.Category == OptionsMenu.Categories.TitleMain);
+    // The visible menu is the vertical column at x == 0 (Matchmaking .. Exit).
+    // Other TitleMain buttons (Credits, Objectives, ...) sit off to the side.
+    var buttons = Resources.FindObjectsOfTypeAll<OptionsButton>()
+        .Where(b => b.Category == OptionsMenu.Categories.TitleMain
+                    && b.gameObject.scene.IsValid())
+        .ToList();
+    var column = buttons
+        .Where(b => b.gameObject.activeInHierarchy
+                    && Mathf.Abs(((RectTransform)b.transform).anchoredPosition.x) < 1f)
+        .OrderBy(b => ((RectTransform)b.transform).anchoredPosition.y)
+        .ToList();
+
+    var template = column.LastOrDefault() ?? buttons.FirstOrDefault();
     if (template == null) return;
 
-    var go  = UnityEngine.Object.Instantiate(template.gameObject, template.transform.parent);
-    go.name = "MyModButton";
-    var btn = go.GetComponent<OptionsButton>();
-    btn.Category        = OptionsMenu.Categories.TitleMain;
-    btn.TitleMainIndex  = (OptionsMenu.TitleMain)item.Index;   // 14
+    // Row pitch = spacing between two adjacent column buttons (16 units here).
+    float pitch = column.Count > 1
+        ? Mathf.Abs(((RectTransform)column[1].transform).anchoredPosition.y
+                    - ((RectTransform)column[0].transform).anchoredPosition.y)
+        : 16f;
 
-    // Drop it just below the template.
-    var rt  = (RectTransform)btn.transform;
-    var trt = (RectTransform)template.transform;
-    rt.anchoredPosition = trt.anchoredPosition - new Vector2(0f, trt.sizeDelta.y);
+    var go = UnityEngine.Object.Instantiate(template.gameObject, template.transform.parent);
+    go.name = "MyModButton";
+    go.SetActive(true);
+    go.transform.SetAsLastSibling();
+
+    var btn = go.GetComponent<OptionsButton>();
+    btn.Category       = OptionsMenu.Categories.TitleMain;
+    btn.TitleMainIndex = (OptionsMenu.TitleMain)item.Index;   // 14
+    btn.CurrentOptionIndex = item.Index;
+
+    // Place it one row above the top button, in the gap under the banner.
+    ((RectTransform)btn.transform).anchoredPosition =
+        ((RectTransform)template.transform).anchoredPosition + new Vector2(0f, pitch);
+
+    // Register now: the clone's own Start may run after the menu has built.
+    OptionsMenu.Instance.RegisterButton(btn);
+    btn.OnTitleTextChange(item.TitleString);
 }
 ```
 
-The clone's `Start()` runs next, reads `TitleMainIndex = 14`, and calls
-`RegisterButton`, which matches our `MenuItem` and applies the label and action.
+### Why each part is needed
+
+| Bit | Why |
+| --- | --- |
+| `SetTitleFromEnum = false` | `RegisterButton` otherwise calls `Enum.GetName(TitleMain, 14)`, which is **null**, and `Regex.Replace` throws. |
+| pick the `x == 0` column | `Resources.FindObjectsOfTypeAll` also returns off-screen buttons (Credits, Objectives); cloning one puts your button off-screen. |
+| `pitch`, not `sizeDelta.y` | The button `RectTransform` is a 1-unit container; the row spacing is 16 units. |
+| manual `RegisterButton` | The clone's `Start` may run after the menu is built; register it yourself so it is never left inert. |
 
 ### Step 3 — the plugin
 

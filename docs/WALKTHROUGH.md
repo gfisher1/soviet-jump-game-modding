@@ -166,25 +166,48 @@ internal static class MenuPatches
     static void Populate_Postfix(OptionsMenu __instance)
     {
         var list = OptionsMenu.MenuItems[OptionsMenu.Categories.TitleMain];
-        var item = list[list.Count - 1];              // the new slot
+        var item = list[list.Count - 1];              // the new slot (index 14)
         item.Style = OptionsMenu.MenuItem.ItemStyle.Button;
+        item.SetTitleFromEnum = false;                // index 14 has no enum name
         item.TitleString = "MY MOD";
         item.CurrentButtonAction = () => SjgApi.Info("My Mod button pressed!");
 
-        var template = __instance.TitleMainUI
-            .GetComponentsInChildren<OptionsButton>(true)
-            .FirstOrDefault(b => b.Category == OptionsMenu.Categories.TitleMain);
+        // The visible menu is the vertical column at x == 0 (Matchmaking .. Exit).
+        var buttons = Resources.FindObjectsOfTypeAll<OptionsButton>()
+            .Where(b => b.Category == OptionsMenu.Categories.TitleMain
+                        && b.gameObject.scene.IsValid())
+            .ToList();
+        var column = buttons
+            .Where(b => b.gameObject.activeInHierarchy
+                        && Mathf.Abs(((RectTransform)b.transform).anchoredPosition.x) < 1f)
+            .OrderBy(b => ((RectTransform)b.transform).anchoredPosition.y)
+            .ToList();
+
+        var template = column.LastOrDefault() ?? buttons.FirstOrDefault();
         if (template == null) return;
 
-        var go  = Object.Instantiate(template.gameObject, template.transform.parent);
+        // Row pitch = spacing between two adjacent column buttons (16 units here).
+        float pitch = column.Count > 1
+            ? Mathf.Abs(((RectTransform)column[1].transform).anchoredPosition.y
+                        - ((RectTransform)column[0].transform).anchoredPosition.y)
+            : 16f;
+
+        var go = Object.Instantiate(template.gameObject, template.transform.parent);
         go.name = "MyModButton";
+        go.SetActive(true);
+        go.transform.SetAsLastSibling();
+
         var btn = go.GetComponent<OptionsButton>();
         btn.Category       = OptionsMenu.Categories.TitleMain;
         btn.TitleMainIndex = (OptionsMenu.TitleMain)item.Index;
+        btn.CurrentOptionIndex = item.Index;
 
-        var rt  = (RectTransform)btn.transform;
-        var trt = (RectTransform)template.transform;
-        rt.anchoredPosition = trt.anchoredPosition - new Vector2(0f, trt.sizeDelta.y);
+        ((RectTransform)btn.transform).anchoredPosition =
+            ((RectTransform)template.transform).anchoredPosition + new Vector2(0f, pitch);
+
+        // Register now: the clone's own Start may run after the menu has built.
+        OptionsMenu.Instance.RegisterButton(btn);
+        btn.OnTitleTextChange(item.TitleString);
     }
 }
 ```
@@ -216,10 +239,22 @@ public class MyMod : SjgMod
 cp dist/MyMod.dll "/path/to/Soviet Jump Game/BepInEx/plugins/MyMod/"
 ```
 
-Launch the game. On the main menu you should see a **MY MOD** button. Select it and
-check the log for `My Mod button pressed!`.
+Launch the game. On the main menu you should see a **MY MOD** button:
 
-> **Checkpoint 2:** a new button appears and logs when pressed.
+![The MY MOD button added to the main menu](../examples/menu-button/screenshot.png)
+
+The log confirms it is bound:
+
+```
+MenuButtonDemo: added 'MY MOD' at index 14, cloned from 'Matchmaking' at (0.0, 16.0) (pitch 16).
+MenuButtonDemo: RegisterButton 'MyModButton' idx=14 matched=True title='MY MOD'
+```
+
+> **Checkpoint 2:** a new button appears and its label is set.
+
+> **Note:** this build's keyboard navigation is broken (the log warns the
+> `Navigate` actions don't exist), so you need a gamepad to actually select the
+> button. The wiring is confirmed by the `matched=True` log line.
 
 ### 2.5 Make it open a panel
 
@@ -333,6 +368,28 @@ BepInEx/plugins/MyMod/MyMod.dll
 index is live). Then upload to your index / r2modman.
 
 > **Checkpoint 6:** the zip installs cleanly through r2modman.
+
+---
+
+## Running the game on Linux (for testing)
+
+The game is a Windows build, but it runs under **Wine** if you need to test on
+Linux. The auth mod tolerates Steam being absent, so the menu still comes up:
+
+```sh
+# one-time: install wine + create a prefix
+toolbox run -c sjg-re bash -lc 'sudo dnf install -y wine.x86_64 wine-core.x86_64'
+export WINEPREFIX=~/.wine-sjg
+wineboot -u
+
+# run (windowed; software rendering is fine)
+cd "/path/to/Soviet Jump Game"
+WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" \
+  wine SovietJumpGame.exe -screen-fullscreen 0 -screen-width 1280 -screen-height 720
+```
+
+Watch `BepInEx/LogOutput.log` for your mod's lines. On a VM the first frame can
+take a minute; the menu scene is heavy.
 
 ---
 

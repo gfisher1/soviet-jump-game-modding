@@ -48,6 +48,8 @@ patching the game itself. That keeps mods from colliding.
   Characters, as source art to build your own
 - [`examples/tools/make_character_sheet.py`](examples/tools/make_character_sheet.py)
   — converts individual poses into the game's 32×32 sprite sheets
+- [`examples/menu-button/`](examples/menu-button/) — a complete, **verified** mod
+  that adds a "MY MOD" button to the main menu (with a screenshot)
 
 ## Skills
 

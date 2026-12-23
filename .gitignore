@@ -1,0 +1,9 @@
+# build artifacts
+dist/
+*.dll
+*.pdb
+*.zip
+
+# tooling
+__pycache__/
+*.pyc
