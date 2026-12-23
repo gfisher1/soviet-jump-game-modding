@@ -62,6 +62,15 @@ Run the game, watch `BepInEx/LogOutput.log`. Use the dev console and UnityExplor
 See the `thunderstore-packaging` skill. Zip with `manifest.json`, `icon.png`
 (256×256), `README.md`, and the DLL under `BepInEx/plugins/`.
 
+## Adding to the menu
+
+The main menu is the `menu` scene, driven by `TitleMenu` + `OptionsMenu`. Entries
+are `MenuItem`s in `OptionsMenu.MenuItems`, one per `TitleMain` enum value, shown by
+scene-placed `OptionsButton`s. To add one: postfix `GetCategoryCountByCategory`
+(+1 for `TitleMain`), postfix `PopulateMenuItems` to configure the new item, and
+clone an existing `OptionsButton` with `TitleMainIndex = <new index>`. Full code in
+`docs/MENU.md`.
+
 ## Conventions
 
 - Depend on `SjgApi` (and the auth mod if you need the game to run at all).

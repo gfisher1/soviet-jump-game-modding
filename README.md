@@ -29,8 +29,10 @@ patching the game itself. That keeps mods from colliding.
 
 ## Docs
 
-- [`docs/CREATING-MODS.md`](docs/CREATING-MODS.md) — the full breakdown
+- [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) — **start here**: step-by-step, zero to a mod
+- [`docs/CREATING-MODS.md`](docs/CREATING-MODS.md) — the reference breakdown
 - [`docs/API.md`](docs/API.md) — using the SJG mod API
+- [`docs/MENU.md`](docs/MENU.md) — adding to the main menu
 - [`docs/ASSETS.md`](docs/ASSETS.md) — the game's assets, and how to swap them
 - [`docs/CHARACTERS.md`](docs/CHARACTERS.md) — characters & skins (sprite format)
 - [`docs/MAPS.md`](docs/MAPS.md) — maps & biomes (tilesets)

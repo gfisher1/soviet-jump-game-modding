@@ -11,6 +11,10 @@ bunker_spritesheet.png    256x128
 streets_spritesheet.png   128x128
 ```
 
+<img src="../examples/assets/game/biomes/bunker_spritesheet.png" alt="bunker_spritesheet — 256×128" width="512">
+
+<img src="../examples/assets/game/biomes/streets_spritesheet.png" alt="streets_spritesheet — 128×128" width="384">
+
 ## 1. A "map" is assembled from biomes
 
 There is no single fixed map scene. At match start,

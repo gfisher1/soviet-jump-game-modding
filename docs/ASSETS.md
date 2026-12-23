@@ -31,6 +31,13 @@ examples/assets/game/
   biomes/      bunker_spritesheet.png (256x128), streets_spritesheet.png (128x128)
 ```
 
+A `Texture2D` is the raw image; a `Sprite` is a rect slice of it. Here is one
+character sheet and one biome tileset as they are stored in the build:
+
+<img src="../examples/assets/game/skinny/skinny_run_small.png" alt="skinny_run_small — a Texture2D, 192×32" width="576">
+
+<img src="../examples/assets/game/biomes/bunker_spritesheet.png" alt="bunker_spritesheet — a biome tileset, 256×128" width="512">
+
 They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
 exporter lives in the private RE repo (`REDACTED`, `tools/`) and works
 like this:

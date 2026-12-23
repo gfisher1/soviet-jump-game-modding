@@ -39,6 +39,8 @@ The game swaps `PlayerAnimator.runtimeAnimatorController` to the skin's controll
 Open [`skinny_idle_small.png`](../examples/assets/game/skinny/skinny_idle_small.png)
 — it is **192×32 pixels**, i.e. **6 frames of 32×32 laid out horizontally**:
 
+<img src="../examples/assets/game/skinny/skinny_idle_small.png" alt="skinny_idle_small — 6 frames of 32×32" width="576">
+
 ```
 skinny_idle_small.png   (192 x 32)
 +----+----+----+----+----+----+
@@ -73,6 +75,26 @@ The naming convention is:
 
 So `gopnik_idle_small.png` is Gopnik's small-form idle, and
 `skinny_run_big_hold.png` is Skinny's super-form run while holding something.
+
+### The game's own sheets
+
+Skinny's jump is just two frames; the palette is a single 32×32 cell:
+
+<img src="../examples/assets/game/skinny/skinny_jump_small.png" alt="skinny_jump_small — 2 frames" width="256">
+
+<img src="../examples/assets/game/skinny/skinny_palette.png" alt="skinny_palette — 32×32" width="128">
+
+Other characters follow the exact same rule. Gopnik's idle and Matryoshka's idle:
+
+<img src="../examples/assets/game/gopnik/gopnik_idle_small.png" alt="gopnik_idle_small — 6 frames" width="576">
+
+<img src="../examples/assets/game/matryoshka/matryoshka_idle_medium.png" alt="matryoshka_idle_medium — 6 frames" width="576">
+
+> Naming is not perfectly uniform. Skinny and Gopnik use
+> `<char>_<anim>_<form>.png`; Matryoshka uses `<char>_<anim>_<form>.png` for its
+> `medium`/`big` forms but `<char>_small_<anim>.png` for its small form, and has
+> extra sheets (`_powerup`, `_spawn`, `_cap_particle`). Always check the character's
+> own sheet list before assuming a name.
 
 ## 3. The palette
 
