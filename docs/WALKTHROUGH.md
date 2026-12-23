@@ -149,45 +149,42 @@ using HarmonyLib;
 using Sjg.Api;
 using UnityEngine;
 
-namespace MyMod
+internal static class MenuPatches
 {
-    internal static class MenuPatches
+    // 1. TitleMain is one entry longer now.
+    [HarmonyPatch(typeof(OptionsMenu), "GetCategoryCountByCategory")]
+    [HarmonyPostfix]
+    static void Count_Postfix(OptionsMenu.Categories category, ref int __result)
     {
-        // 1. TitleMain is one entry longer now.
-        [HarmonyPatch(typeof(OptionsMenu), "GetCategoryCountByCategory")]
-        [HarmonyPostfix]
-        static void Count_Postfix(OptionsMenu.Categories category, ref int __result)
-        {
-            if (category == OptionsMenu.Categories.TitleMain)
-                __result += 1;
-        }
+        if (category == OptionsMenu.Categories.TitleMain)
+            __result += 1;
+    }
 
-        // 2. Configure the new entry and clone a button to show it.
-        [HarmonyPatch(typeof(OptionsMenu), "PopulateMenuItems")]
-        [HarmonyPostfix]
-        static void Populate_Postfix(OptionsMenu __instance)
-        {
-            var list = OptionsMenu.MenuItems[OptionsMenu.Categories.TitleMain];
-            var item = list[list.Count - 1];              // the new slot
-            item.Style = OptionsMenu.MenuItem.ItemStyle.Button;
-            item.TitleString = "MY MOD";
-            item.CurrentButtonAction = () => SjgApi.Info("My Mod button pressed!");
+    // 2. Configure the new entry and clone a button to show it.
+    [HarmonyPatch(typeof(OptionsMenu), "PopulateMenuItems")]
+    [HarmonyPostfix]
+    static void Populate_Postfix(OptionsMenu __instance)
+    {
+        var list = OptionsMenu.MenuItems[OptionsMenu.Categories.TitleMain];
+        var item = list[list.Count - 1];              // the new slot
+        item.Style = OptionsMenu.MenuItem.ItemStyle.Button;
+        item.TitleString = "MY MOD";
+        item.CurrentButtonAction = () => SjgApi.Info("My Mod button pressed!");
 
-            var template = __instance.TitleMainUI
-                .GetComponentsInChildren<OptionsButton>(true)
-                .FirstOrDefault(b => b.Category == OptionsMenu.Categories.TitleMain);
-            if (template == null) return;
+        var template = __instance.TitleMainUI
+            .GetComponentsInChildren<OptionsButton>(true)
+            .FirstOrDefault(b => b.Category == OptionsMenu.Categories.TitleMain);
+        if (template == null) return;
 
-            var go  = Object.Instantiate(template.gameObject, template.transform.parent);
-            go.name = "MyModButton";
-            var btn = go.GetComponent<OptionsButton>();
-            btn.Category       = OptionsMenu.Categories.TitleMain;
-            btn.TitleMainIndex = (OptionsMenu.TitleMain)item.Index;
+        var go  = Object.Instantiate(template.gameObject, template.transform.parent);
+        go.name = "MyModButton";
+        var btn = go.GetComponent<OptionsButton>();
+        btn.Category       = OptionsMenu.Categories.TitleMain;
+        btn.TitleMainIndex = (OptionsMenu.TitleMain)item.Index;
 
-            var rt  = (RectTransform)btn.transform;
-            var trt = (RectTransform)template.transform;
-            rt.anchoredPosition = trt.anchoredPosition - new Vector2(0f, trt.sizeDelta.y);
-        }
+        var rt  = (RectTransform)btn.transform;
+        var trt = (RectTransform)template.transform;
+        rt.anchoredPosition = trt.anchoredPosition - new Vector2(0f, trt.sizeDelta.y);
     }
 }
 ```
@@ -207,7 +204,7 @@ public class MyMod : SjgMod
 {
     protected override void OnLoad()
     {
-        new Harmony("you.example.mymod").PatchAll(typeof(MyMod.MenuPatches));
+        new Harmony("you.example.mymod").PatchAll(typeof(MenuPatches));
     }
 }
 ```
