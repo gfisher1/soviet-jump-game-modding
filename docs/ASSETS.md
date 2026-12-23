@@ -56,8 +56,7 @@ set of 32-px-tall horizontal sheets; each biome is a tileset.
 | ![streets_spritesheet](images/streets_spritesheet.png) | `streets_spritesheet` — a biome tileset (128×128) |
 
 They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
-exporter lives in the private RE repo (`REDACTED`, `tools/`) and works
-like this:
+exporter works like this:
 
 ```python
 import UnityPy

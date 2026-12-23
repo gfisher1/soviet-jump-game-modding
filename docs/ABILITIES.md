@@ -134,6 +134,6 @@ the sheets for the form you want and point the skin at them.
 ## 7. Notes
 
 - `PlayerMachine` is a ~400 KB state machine; `SetPowerup` is around line 4593 of
-  the decompiled source (see the RE repo's `decompiled/Scripts/PlayerMachine.cs`).
+  the game's decompiled `PlayerMachine.cs`.
 - `BreakableBlock.PowerupTypes` is the loot table that decides which powerup a
   broken block drops — a good hook point for making your ability obtainable.

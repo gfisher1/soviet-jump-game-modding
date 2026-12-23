@@ -1,9 +1,8 @@
 # Soviet Jump Game — Modding
 
-How to create mods for **Soviet Jump Game** (Steam AppID `1072710`). This repo is
-the user-facing companion to the companion project: it explains the mod
-stack, shows how to build and package a mod, and ships **agent skills** that walk a
-coding agent through the whole workflow.
+How to create mods for **Soviet Jump Game** (Steam AppID `1072710`). It explains the
+mod stack, shows how to build and package a mod, and ships **agent skills** that walk
+a coding agent through the whole workflow.
 
 > **Licensing:** our code and docs are **MIT**; the game's own assets shown in the
 > documentation (`examples/assets/game/`, `docs/images/`) are **not** — they are the
@@ -93,7 +92,6 @@ Both can be swapped out — confirmed in-game (before / after):
 - [`soviet-jump-game-api`](https://github.com/gfisher1/soviet-jump-game-api)
 - [`soviet-jump-game-auth`](https://github.com/gfisher1/soviet-jump-game-auth)
 - [`soviet-jump-game-server-connect`](https://github.com/gfisher1/soviet-jump-game-server-connect)
-- [`REDACTED`](https://REDACTED/gfisher/REDACTED) (Gitea, private)
 
 ## License
 

@@ -101,8 +101,7 @@ static class BotPatch
 }
 ```
 
-Decompile the exact method first (see the `REDACTED` repo) so you patch
-the right signature.
+Decompile the exact method first so you patch the right signature.
 
 ## 8. Building
 

@@ -54,8 +54,8 @@ protected override void OnApiReady()
 }
 ```
 
-Extracting/authoring the `PlayerSkinAsset` is the hard part — see the RE repo's
-`docs/CHARACTERS.md` and the AssetRipper workflow.
+Extracting/authoring the `PlayerSkinAsset` is the hard part — see
+[`CHARACTERS.md`](CHARACTERS.md) and the AssetRipper workflow.
 
 ## New ability / transform
 
@@ -102,4 +102,4 @@ to spawn up to 4 local players and split the viewport.
 
 Restore the room flow by making `LobbyManager` run and pointing its private-match
 calls at the self-hosted backend (`/server/private/create`,
-`/server/private/connect/{code}`). See the RE repo's `docs/STEAM.md`.
+`/server/private/connect/{code}`).

@@ -453,4 +453,3 @@ take a minute; the menu scene is heavy.
 - [`MENU.md`](MENU.md) — menu internals
 - [`CHARACTERS.md`](CHARACTERS.md) / [`MAPS.md`](MAPS.md) / [`ABILITIES.md`](ABILITIES.md)
   / [`ASSETS.md`](ASSETS.md) — content
-- The `REDACTED` repo — decompiled source and extracted assets
