@@ -61,7 +61,7 @@ These are 64-px-tall sheets (the "big" form scale), so a powerup form is built t
 same way as a character — see [`CHARACTERS.md`](CHARACTERS.md).
 
 The full set is extracted to
-[`examples/assets/game/abilities/`](../examples/assets/game/abilities/) (29
+[`references/assets/game/abilities/`](../references/assets/game/abilities/) (29
 textures: the pickups `baseball_powerup`, `bee_powerup`, `bomber_hat_powerup`,
 `disguise_powerup`, `duck_powerup`, `hammer_powerup`, `matryoshka_powerup`,
 `tank_powerup`; projectiles `electric_cannon_projectile`, `beehive_projectile`;

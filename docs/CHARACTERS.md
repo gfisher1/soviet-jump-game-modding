@@ -9,10 +9,10 @@ own art.
 > licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
 
 The extracted game assets live in
-[`examples/assets/game/`](../examples/assets/game/):
+[`references/assets/game/`](../references/assets/game/):
 
 ```
-examples/assets/game/
+references/assets/game/
   skinny/      <- the default character (35 sheets)
   gopnik/      <- a second character
   matryoshka/  <- a third
@@ -40,7 +40,7 @@ The game swaps `PlayerAnimator.runtimeAnimatorController` to the skin's controll
 
 ## 2. The sprite format (from the game's own files)
 
-Open [`skinny_idle_small.png`](../examples/assets/game/skinny/skinny_idle_small.png)
+Open [`skinny_idle_small.png`](../references/assets/game/skinny/skinny_idle_small.png)
 — it is **192×32 pixels**, i.e. **6 frames of 32×32 laid out horizontally**:
 
 ![skinny_idle_small — 6 frames of 32×32, upscaled 4x](images/skinny_idle_small.png)
@@ -110,13 +110,13 @@ Other characters follow the exact same rule. Gopnik's idle and Matryoshka's idle
 
 ### From free art to a game sheet
 
-You don't have to draw from scratch. [`examples/assets/kenney/`](../examples/assets/kenney/)
+You don't have to draw from scratch. [`references/assets/kenney/`](../references/assets/kenney/)
 ships Kenney's **CC0** Platformer Characters — one PNG per pose, 80×110:
 
 ![Kenney player idle pose](images/kenney_player_idle.png)
 ![Kenney player walk pose](images/kenney_player_walk1.png)
 
-[`examples/tools/make_character_sheet.py`](../examples/tools/make_character_sheet.py)
+[`references/tools/make_character_sheet.py`](../references/tools/make_character_sheet.py)
 scales each pose into a 32×32 cell and lays them out as the game's horizontal
 sheets. Running it on Kenney's Player gives exactly the format the game wants:
 
@@ -128,7 +128,7 @@ sheets. Running it on Kenney's Player gives exactly the format the game wants:
 
 ## 3. The palette
 
-[`skinny_palette.png`](../examples/assets/game/skinny/skinny_palette.png) is a
+[`skinny_palette.png`](../references/assets/game/skinny/skinny_palette.png) is a
 **32×32 texture**. The character sprites are drawn in flat tones and the shader
 recolours them from this palette (`CurrentPalette.paletteIndex` selects the row).
 That is why the same sprite sheet can appear in many colours.
@@ -147,7 +147,7 @@ built from your own sheets, using the game's files as the template.
 ### Step 1 — copy the game's sheets as a template
 
 ```sh
-cp -r examples/assets/game/skinny mycharacter
+cp -r references/assets/game/skinny mycharacter
 cd mycharacter
 for f in skinny_*; do mv "$f" "mycharacter_${f#skinny_}"; done
 ```
@@ -162,9 +162,9 @@ Open each 192×32 sheet and repaint the 32×32 cells. Keep the sheet size and th
 the `_palette.png`.
 
 You can start from free art instead of repainting — see
-[`examples/assets/kenney/`](../examples/assets/kenney/) (Kenney's CC0 Platformer
+[`references/assets/kenney/`](../references/assets/kenney/) (Kenney's CC0 Platformer
 Characters) and the converter in
-[`examples/tools/make_character_sheet.py`](../examples/tools/make_character_sheet.py).
+[`references/tools/make_character_sheet.py`](../references/tools/make_character_sheet.py).
 
 ### Step 3 — build the skin
 
@@ -210,7 +210,7 @@ If you only want a different colour, you don't need new sheets — replace the
 
 ## 7. Notes
 
-- The extracted files in `examples/assets/game/` are the game's own art, included
+- The extracted files in `references/assets/game/` are the game's own art, included
   **for documentation only** — don't ship them inside a mod.
 - `PlayerMachine` is ~400 KB of state machine; skin application is around
   `OnSkinIDValueChanged` / `SetPaletteBasedOnPowerup`.

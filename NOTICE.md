@@ -8,8 +8,8 @@ Please read this before redistributing anything here.
 Everything *we* wrote is MIT-licensed (see [`LICENSE`](LICENSE)):
 
 - the documentation (`docs/`, this file's code samples, the `README`)
-- the tools (`tools/`, `examples/tools/`)
-- the example mod source (`examples/menu-button/src/`, `build.sh`)
+- the tools (`tools/`, `references/tools/`)
+- the example mod source (`references/menu-button/src/`, `build.sh`)
 
 You may use, modify and redistribute these freely under the terms of the MIT
 licence.
@@ -19,10 +19,10 @@ licence.
 The following directories contain art taken from **Soviet Jump Game** itself:
 
 ```
-examples/assets/game/       the game's own extracted character sheets and biome tilesets
-docs/images/                upscaled previews of the above (derived from the game's art)
-examples/menu-button/screenshot.png
-                            a screenshot of the running game
+references/assets/game/              the game's own extracted character sheets and biome tilesets
+docs/images/                         upscaled previews of the above (derived from the game's art)
+references/menu-button/screenshot.png
+                                     a screenshot of the running game
 ```
 
 These files are **the property of the game's developer/publisher**. They are
@@ -39,9 +39,9 @@ your own art.
 
 ## 3. Kenney assets — CC0
 
-`examples/assets/kenney/` is Kenney's *Platformer Characters* pack, released under
+`references/assets/kenney/` is Kenney's *Platformer Characters* pack, released under
 **CC0** (public domain). See
-[`examples/assets/kenney/LICENSE-kenney.txt`](examples/assets/kenney/LICENSE-kenney.txt).
+[`references/assets/kenney/LICENSE-kenney.txt`](references/assets/kenney/LICENSE-kenney.txt).
 These are free to use and ship.
 
 ## 4. How this project was made

@@ -10,8 +10,8 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GAME = os.path.join(ROOT, "examples", "assets", "game")
-KENNEY = os.path.join(ROOT, "examples", "assets", "kenney")
+GAME = os.path.join(ROOT, "references", "assets", "game")
+KENNEY = os.path.join(ROOT, "references", "assets", "kenney")
 OUT = os.path.join(ROOT, "docs", "images")
 
 # (source path, output name, integer scale)

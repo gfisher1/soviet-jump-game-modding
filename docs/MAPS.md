@@ -8,7 +8,7 @@ biome art** as the reference, then how to swap in your own.
 > licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
 
 The extracted biome tilesets are in
-[`examples/assets/game/biomes/`](../examples/assets/game/biomes/):
+[`references/assets/game/biomes/`](../references/assets/game/biomes/):
 
 ```
 bunker_spritesheet.png    256x128
@@ -83,7 +83,7 @@ the biome's AssetBundle.
 ### Step 1 — copy the game's tileset as a template
 
 ```sh
-cp examples/assets/game/biomes/bunker_spritesheet.png mybunker.png
+cp references/assets/game/biomes/bunker_spritesheet.png mybunker.png
 ```
 
 Keep the **256×128** size and the same tile grid so the existing `Tilemap` slices
@@ -125,7 +125,7 @@ is usually a new **biome set / layout** rather than a whole scene.
 
 ## 6. Notes
 
-- The extracted files in `examples/assets/game/` are the game's own art, included
+- The extracted files in `references/assets/game/` are the game's own art, included
   **for documentation only** — don't ship them inside a mod.
 - `MatchScaleController` is the piece that decides which biomes are active; a custom
   map mod will likely hook it.

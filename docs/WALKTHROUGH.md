@@ -245,7 +245,7 @@ cp dist/MyMod.dll "/path/to/Soviet Jump Game/BepInEx/plugins/MyMod/"
 
 Launch the game. On the main menu you should see a **MY MOD** button:
 
-![The MY MOD button added to the main menu](../examples/menu-button/screenshot.png)
+![The MY MOD button added to the main menu](../references/menu-button/screenshot.png)
 
 The log confirms it is bound:
 
@@ -288,7 +288,7 @@ of the column). Test at 16:9 and 4:3.
 The full art pipeline is in [`CHARACTERS.md`](CHARACTERS.md). The short version:
 
 1. **Start from the game's own sheets.** Copy
-   `examples/assets/game/skinny/` and rename `skinny_*` → `myguy_*`. Keep the
+   `references/assets/game/skinny/` and rename `skinny_*` → `myguy_*`. Keep the
    sizes (32 px tall, width a multiple of 32).
 
    The game's Skinny idle sheet (6 frames of 32×32, upscaled 4×):
@@ -297,8 +297,8 @@ The full art pipeline is in [`CHARACTERS.md`](CHARACTERS.md). The short version:
 
 2. **Repaint** the 32×32 cells, or convert free art (Kenney, CC0) with:
    ```sh
-   python3 examples/tools/make_character_sheet.py \
-       --name myguy --poses examples/assets/kenney/Player/Poses --out out/
+   python3 references/tools/make_character_sheet.py \
+       --name myguy --poses references/assets/kenney/Player/Poses --out out/
    ```
 
    Kenney ships one PNG per pose (80×110); the converter scales each into a
@@ -337,7 +337,7 @@ default Skinny's sheets were swapped for Gopnik's (same size, same palette codes
 
 See [`MAPS.md`](MAPS.md). A map is assembled from **biomes**:
 
-1. Copy a biome tileset (`examples/assets/game/biomes/bunker_spritesheet.png`,
+1. Copy a biome tileset (`references/assets/game/biomes/bunker_spritesheet.png`,
    256×128) and repaint the tiles, keeping the grid.
 2. Rebuild the biome's `Tilemap`/prefab in Unity 2019.4.10f1 and pack an
    AssetBundle.
@@ -391,7 +391,7 @@ Some powerups transform the player, with their own sprite sheets — e.g. the Ta
 
 ![tank powerup form](images/tank_idle.png)
 
-The full set is in [`examples/assets/game/abilities/`](../examples/assets/game/abilities/)
+The full set is in [`references/assets/game/abilities/`](../references/assets/game/abilities/)
 and shown in [`ABILITIES.md`](ABILITIES.md).
 
 > **Checkpoint 5:** your ability activates in a round.

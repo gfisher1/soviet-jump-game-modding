@@ -25,10 +25,10 @@ files. There is no loose `.png` art in the shipped build.
 ## 2. Reading the game's own assets
 
 The extracted copies used throughout these docs live in
-[`examples/assets/game/`](../examples/assets/game/):
+[`references/assets/game/`](../references/assets/game/):
 
 ```
-examples/assets/game/
+references/assets/game/
   skinny/      35 sheets  - the default character
   gopnik/      35 sheets  - a second character
   matryoshka/  21 sheets  - a third
@@ -60,7 +60,7 @@ pickup icon and (some) a player form.
 | ![tank_idle](images/tank_idle.png) | `tank_idle` — the Tank powerup **form** (a 64-px-tall sheet) |
 | ![bee_idle_small](images/bee_idle_small.png) | `bee_idle_small` — the Beehive powerup form |
 
-Full sets live under [`examples/assets/game/`](../examples/assets/game/):
+Full sets live under [`references/assets/game/`](../references/assets/game/):
 `skinny/`, `gopnik/`, `matryoshka/` (characters), `biomes/` (tilesets) and
 `abilities/` (powerups, projectiles, forms).
 
@@ -147,7 +147,7 @@ bundle is not unloaded while in use. Bundles must be built for **Unity
   flat, readable tones work best.
 - **One bundle per feature.** Ship your character/map as its own bundle so it can
   be loaded and unloaded independently.
-- **Don't ship the game's own art.** The files in `examples/assets/game/` are the
+- **Don't ship the game's own art.** The files in `references/assets/game/` are the
   game's property, included here **for documentation only**.
-- **Credit CC0 sources** (like Kenney's pack in `examples/assets/kenney/`) — it is
+- **Credit CC0 sources** (like Kenney's pack in `references/assets/kenney/`) — it is
   not required, but it is polite.

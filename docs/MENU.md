@@ -97,10 +97,10 @@ the safest option because it touches no counts or navigation.
 
 To add a genuinely new entry you extend the category by one and clone a button.
 Three small Harmony patches do it. This is the code in
-[`examples/menu-button/`](../examples/menu-button/), which was **verified in-game**
+[`references/menu-button/`](../references/menu-button/), which was **verified in-game**
 (see the screenshot below).
 
-![The MY MOD button added to the main menu](../examples/menu-button/screenshot.png)
+![The MY MOD button added to the main menu](../references/menu-button/screenshot.png)
 
 ### Step 1 — make `TitleMain` one longer
 

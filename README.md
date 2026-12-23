@@ -5,7 +5,7 @@ mod stack, shows how to build and package a mod, and ships **agent skills** that
 a coding agent through the whole workflow.
 
 > **Licensing:** our code and docs are **MIT**; the game's own assets shown in the
-> documentation (`examples/assets/game/`, `docs/images/`) are **not** — they are the
+> documentation (`references/assets/game/`, `docs/images/`) are **not** — they are the
 > game's property, included for documentation only. See [`NOTICE.md`](NOTICE.md).
 
 ## The mod stack
@@ -35,7 +35,7 @@ patching the game itself. That keeps mods from colliding.
 The walkthrough's first mod adds a **MY MOD** button to the main menu (verified
 in-game):
 
-![The MY MOD button added to the main menu](examples/menu-button/screenshot.png)
+![The MY MOD button added to the main menu](references/menu-button/screenshot.png)
 
 The docs use the game's own extracted art. A character is a set of 32-px-tall
 horizontal sheets (shown upscaled):
@@ -67,18 +67,18 @@ Both can be swapped out — confirmed in-game (before / after):
 - [`docs/THUNDERSTORE.md`](docs/THUNDERSTORE.md) — packaging & publishing
 - [`docs/EXAMPLES.md`](docs/EXAMPLES.md) — worked examples (menu, map, character, game mode)
 
-## Example assets
+## References
 
-- [`examples/assets/game/`](examples/assets/game/) — the game's own extracted
+- [`references/assets/game/`](references/assets/game/) — the game's own extracted
   sprites/tilesets, used **for documentation only**
   - `skinny/`, `gopnik/`, `matryoshka/` — character sheets
   - `biomes/` — biome tilesets
   - `abilities/` — powerup pickups, projectiles and charge art
-- [`examples/assets/kenney/`](examples/assets/kenney/) — Kenney's CC0 Platformer
+- [`references/assets/kenney/`](references/assets/kenney/) — Kenney's CC0 Platformer
   Characters, as source art to build your own
-- [`examples/tools/make_character_sheet.py`](examples/tools/make_character_sheet.py)
+- [`references/tools/make_character_sheet.py`](references/tools/make_character_sheet.py)
   — converts individual poses into the game's 32×32 sprite sheets
-- [`examples/menu-button/`](examples/menu-button/) — a complete, **verified** mod
+- [`references/menu-button/`](references/menu-button/) — a complete, **verified** mod
   that adds a "MY MOD" button to the main menu (with a screenshot)
 
 ## Skills
@@ -97,10 +97,10 @@ Both can be swapped out — confirmed in-game (before / after):
 
 The **code and documentation** in this repo are **MIT** (see [`LICENSE`](LICENSE)).
 
-The **game's own assets** shown in the docs (`examples/assets/game/`,
+The **game's own assets** shown in the docs (`references/assets/game/`,
 `docs/images/`, the screenshot) are **not** MIT — they belong to the game's rights
 holders and are included **for documentation only**. See [`NOTICE.md`](NOTICE.md).
-The Kenney art under `examples/assets/kenney/` is **CC0**.
+The Kenney art under `references/assets/kenney/` is **CC0**.
 
 Reverse-engineered for interoperability and preservation, using a legally
 purchased copy. **Do not ship game assets inside a mod.**

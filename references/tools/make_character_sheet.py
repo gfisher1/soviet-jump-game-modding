@@ -11,9 +11,9 @@ This script turns a folder of individual pose PNGs (e.g. Kenney's CC0
 
 Example
 -------
-    python3 examples/tools/make_character_sheet.py \
+    python3 references/tools/make_character_sheet.py \
         --name myguy \
-        --poses examples/assets/kenney/Player/Poses \
+        --poses references/assets/kenney/Player/Poses \
         --out out/
 
     # -> out/myguy_idle_small.png, out/myguy_run_small.png, ...
