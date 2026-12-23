@@ -11,9 +11,9 @@ bunker_spritesheet.png    256x128
 streets_spritesheet.png   128x128
 ```
 
-<img src="../examples/assets/game/biomes/bunker_spritesheet.png" alt="bunker_spritesheet — 256×128" width="512">
+![bunker_spritesheet — 256×128, upscaled 3x](images/bunker_spritesheet.png)
 
-<img src="../examples/assets/game/biomes/streets_spritesheet.png" alt="streets_spritesheet — 128×128" width="384">
+![streets_spritesheet — 128×128, upscaled 3x](images/streets_spritesheet.png)
 
 ## 1. A "map" is assembled from biomes
 

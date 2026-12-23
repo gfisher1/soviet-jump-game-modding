@@ -34,9 +34,22 @@ examples/assets/game/
 A `Texture2D` is the raw image; a `Sprite` is a rect slice of it. Here is one
 character sheet and one biome tileset as they are stored in the build:
 
-<img src="../examples/assets/game/skinny/skinny_run_small.png" alt="skinny_run_small — a Texture2D, 192×32" width="576">
+![skinny_run_small — a Texture2D, 192×32, upscaled 4x](images/skinny_run_small.png)
 
-<img src="../examples/assets/game/biomes/bunker_spritesheet.png" alt="bunker_spritesheet — a biome tileset, 256×128" width="512">
+![bunker_spritesheet — a biome tileset, 256×128, upscaled 3x](images/bunker_spritesheet.png)
+
+### Gallery
+
+A few of the extracted assets, upscaled so they are readable. Each character is a
+set of 32-px-tall horizontal sheets; each biome is a tileset.
+
+| Asset | What it is |
+| --- | --- |
+| ![skinny_idle_small](images/skinny_idle_small.png) | `skinny_idle_small` — the default character's idle (6 frames) |
+| ![gopnik_idle_small](images/gopnik_idle_small.png) | `gopnik_idle_small` — a second character |
+| ![matryoshka_idle_medium](images/matryoshka_idle_medium.png) | `matryoshka_idle_medium` — a third, with a `medium` form |
+| ![skinny_palette](images/skinny_palette.png) | `skinny_palette` — the 32×32 recolour palette |
+| ![streets_spritesheet](images/streets_spritesheet.png) | `streets_spritesheet` — a biome tileset (128×128) |
 
 They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
 exporter lives in the private RE repo (`REDACTED`, `tools/`) and works

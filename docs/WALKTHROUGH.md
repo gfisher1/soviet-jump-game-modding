@@ -286,11 +286,23 @@ The full art pipeline is in [`CHARACTERS.md`](CHARACTERS.md). The short version:
 1. **Start from the game's own sheets.** Copy
    `examples/assets/game/skinny/` and rename `skinny_*` → `myguy_*`. Keep the
    sizes (32 px tall, width a multiple of 32).
+
+   The game's Skinny idle sheet (6 frames of 32×32, upscaled 4×):
+
+   ![skinny_idle_small — the game's own sheet](images/skinny_idle_small.png)
+
 2. **Repaint** the 32×32 cells, or convert free art (Kenney, CC0) with:
    ```sh
    python3 examples/tools/make_character_sheet.py \
        --name myguy --poses examples/assets/kenney/Player/Poses --out out/
    ```
+
+   Kenney ships one PNG per pose (80×110); the converter scales each into a
+   32×32 cell and lays them out horizontally:
+
+   ![Kenney player idle pose](images/kenney_player_idle.png)
+   ![Kenney player walk pose](images/kenney_player_walk1.png)
+
 3. **Build the skin** in Unity 2019.4.10f1: slice at 32×32, make the
    `AnimationClip`s, an `AnimatorOverrideController` per form, and a
    `PlayerSkinAsset` with a 32×32 palette. Pack an AssetBundle.

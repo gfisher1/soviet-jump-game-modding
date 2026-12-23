@@ -39,7 +39,7 @@ The game swaps `PlayerAnimator.runtimeAnimatorController` to the skin's controll
 Open [`skinny_idle_small.png`](../examples/assets/game/skinny/skinny_idle_small.png)
 — it is **192×32 pixels**, i.e. **6 frames of 32×32 laid out horizontally**:
 
-<img src="../examples/assets/game/skinny/skinny_idle_small.png" alt="skinny_idle_small — 6 frames of 32×32" width="576">
+![skinny_idle_small — 6 frames of 32×32, upscaled 4x](images/skinny_idle_small.png)
 
 ```
 skinny_idle_small.png   (192 x 32)
@@ -78,23 +78,49 @@ So `gopnik_idle_small.png` is Gopnik's small-form idle, and
 
 ### The game's own sheets
 
-Skinny's jump is just two frames; the palette is a single 32×32 cell:
+Skinny's idle — 6 frames of 32×32, upscaled 4× so you can see it:
 
-<img src="../examples/assets/game/skinny/skinny_jump_small.png" alt="skinny_jump_small — 2 frames" width="256">
+![skinny_idle_small — 6 frames of 32×32](images/skinny_idle_small.png)
 
-<img src="../examples/assets/game/skinny/skinny_palette.png" alt="skinny_palette — 32×32" width="128">
+Skinny's run (6 frames) and jump (2 frames):
+
+![skinny_run_small — 6 frames](images/skinny_run_small.png)
+
+![skinny_jump_small — 2 frames](images/skinny_jump_small.png)
+
+The palette is a single 32×32 texture (upscaled 8×):
+
+![skinny_palette — 32×32](images/skinny_palette.png)
 
 Other characters follow the exact same rule. Gopnik's idle and Matryoshka's idle:
 
-<img src="../examples/assets/game/gopnik/gopnik_idle_small.png" alt="gopnik_idle_small — 6 frames" width="576">
+![gopnik_idle_small — 6 frames](images/gopnik_idle_small.png)
 
-<img src="../examples/assets/game/matryoshka/matryoshka_idle_medium.png" alt="matryoshka_idle_medium — 6 frames" width="576">
+![matryoshka_idle_medium — 6 frames](images/matryoshka_idle_medium.png)
 
 > Naming is not perfectly uniform. Skinny and Gopnik use
 > `<char>_<anim>_<form>.png`; Matryoshka uses `<char>_<anim>_<form>.png` for its
 > `medium`/`big` forms but `<char>_small_<anim>.png` for its small form, and has
 > extra sheets (`_powerup`, `_spawn`, `_cap_particle`). Always check the character's
 > own sheet list before assuming a name.
+
+### From free art to a game sheet
+
+You don't have to draw from scratch. [`examples/assets/kenney/`](../examples/assets/kenney/)
+ships Kenney's **CC0** Platformer Characters — one PNG per pose, 80×110:
+
+![Kenney player idle pose](images/kenney_player_idle.png)
+![Kenney player walk pose](images/kenney_player_walk1.png)
+
+[`examples/tools/make_character_sheet.py`](../examples/tools/make_character_sheet.py)
+scales each pose into a 32×32 cell and lays them out as the game's horizontal
+sheets. Running it on Kenney's Player gives exactly the format the game wants:
+
+![myguy_idle_small — converted from Kenney, 6 frames](images/myguy_idle_small.png)
+
+![myguy_run_small — converted from Kenney, 6 frames](images/myguy_run_small.png)
+
+![myguy_jump_small — converted from Kenney, 2 frames](images/myguy_jump_small.png)
 
 ## 3. The palette
 

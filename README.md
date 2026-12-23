@@ -23,9 +23,27 @@ patching the game itself. That keeps mods from colliding.
 1. **Install BepInEx 5** into the game folder.
 2. **Drop the mods** into `BepInEx/plugins/` (`SjgApi.dll`, `SjgAuth.dll`,
    `SjgServerConnect.dll`, and yours).
-3. **Write your mod** — see [`docs/CREATING-MODS.md`](docs/CREATING-MODS.md).
-4. **Build** with `mcs` against the game's DLLs.
-5. **Package** for Thunderstore — see [`docs/THUNDERSTORE.md`](docs/THUNDERSTORE.md).
+3. **Follow the walkthrough** — [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) takes
+   you from zero to a working mod, starting with a button in the main menu.
+4. **Package** for Thunderstore — see [`docs/THUNDERSTORE.md`](docs/THUNDERSTORE.md).
+
+## What it looks like
+
+The walkthrough's first mod adds a **MY MOD** button to the main menu (verified
+in-game):
+
+![The MY MOD button added to the main menu](examples/menu-button/screenshot.png)
+
+The docs use the game's own extracted art. A character is a set of 32-px-tall
+horizontal sheets (shown upscaled):
+
+![skinny_idle_small — the default character's idle](docs/images/skinny_idle_small.png)
+
+![gopnik_idle_small — a second character](docs/images/gopnik_idle_small.png)
+
+And a map is a biome tileset:
+
+![streets_spritesheet — a biome tileset](docs/images/streets_spritesheet.png)
 
 ## Docs
 
