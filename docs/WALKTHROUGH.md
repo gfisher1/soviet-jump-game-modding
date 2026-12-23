@@ -383,9 +383,13 @@ and keep it server-authoritative.
 Abilities are the game's powerups, and their art lives in the build — the pickups
 you see when a block breaks, plus the hat / charge / projectile sprites:
 
-![powerup pickups: baseball, bee, duck, hammer, matryoshka, disguise](images/hammer_powerup.png)
+![powerup pickups: baseball, bee, duck, hammer, matryoshka, disguise, tank](images/hammer_powerup.png)
 
 ![charge and projectile art](images/bat_charge.png)
+
+Some powerups transform the player, with their own sprite sheets — e.g. the Tank:
+
+![tank powerup form](images/tank_idle.png)
 
 The full set is in [`examples/assets/game/abilities/`](../examples/assets/game/abilities/)
 and shown in [`ABILITIES.md`](ABILITIES.md).

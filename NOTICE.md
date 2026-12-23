@@ -47,6 +47,6 @@ These are free to use and ship.
 ## 4. How this project was made
 
 Reverse-engineered for **interoperability and preservation**, using a legally
-purchased copy of the game. Mods interact with the
-shipped binaries; no game assets are distributed for gameplay use, only shown in
-the documentation as reference.
+purchased copy of the game. Mods interact with the shipped binaries; no game
+assets are distributed for gameplay use, only shown in the documentation as
+reference.

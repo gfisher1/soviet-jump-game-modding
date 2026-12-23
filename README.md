@@ -102,5 +102,5 @@ The **game's own assets** shown in the docs (`examples/assets/game/`,
 holders and are included **for documentation only**. See [`NOTICE.md`](NOTICE.md).
 The Kenney art under `examples/assets/kenney/` is **CC0**.
 
-Reverse-engineered for interoperability and preservation, using a legally purchased copy. **Do not ship game assets inside a
-mod.**
+Reverse-engineered for interoperability and preservation, using a legally
+purchased copy. **Do not ship game assets inside a mod.**

@@ -33,7 +33,7 @@ Each powerup changes the player's **art, palette, hitbox and behaviour**:
 | `Duck` | duck form (flap) | ![duck](images/duck_powerup.png) |
 | `Hammer` | hammer attack | ![hammer](images/hammer_powerup.png) |
 | `MatrySmall` / `Matryoshka` | nesting-doll forms | ![matry](images/matryoshka_powerup.png) |
-| `Tank` | tank form | — |
+| `Tank` | tank form (drive & shoot) | ![tank](images/tank_powerup.png) |
 
 The player has **two** powerup slots:
 
@@ -50,11 +50,22 @@ used while the ability is active:
 ![beehive](images/beehive_projectile.png)
 ![bat charge](images/bat_charge.png)
 
+Some powerups also **transform the player**, with their own full sprite sheets:
+
+| Form | Sheets |
+| --- | --- |
+| ![tank](images/tank_idle.png) | **Tank** — `tank_idle`, `tank_run`, `tank_jump`, `tank_duck`, `tank_swim`, `tank_turnrun`, `tank_shoot`, `tank_spawn`, `tank_gibs` (all 64 px tall) |
+| ![bee](images/bee_idle_small.png) | **Beehive** — `bee_idle_small`, `bee_run_small`, `bee_jump_small`, `bee_stunned_small`, … |
+
+These are 64-px-tall sheets (the "big" form scale), so a powerup form is built the
+same way as a character — see [`CHARACTERS.md`](CHARACTERS.md).
+
 The full set is extracted to
-[`examples/assets/game/abilities/`](../examples/assets/game/abilities/) (15
-textures: `baseball_powerup`, `bee_powerup`, `bomber_hat_powerup`,
+[`examples/assets/game/abilities/`](../examples/assets/game/abilities/) (29
+textures: the pickups `baseball_powerup`, `bee_powerup`, `bomber_hat_powerup`,
 `disguise_powerup`, `duck_powerup`, `hammer_powerup`, `matryoshka_powerup`,
-`electric_cannon_projectile`, `beehive_projectile`, `bat_charge`, …).
+`tank_powerup`; projectiles `electric_cannon_projectile`, `beehive_projectile`;
+and the Tank / Bee forms).
 
 ## 2. How a powerup is applied
 

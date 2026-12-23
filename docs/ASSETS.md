@@ -45,7 +45,8 @@ character sheet and one biome tileset as they are stored in the build:
 ### Gallery
 
 A few of the extracted assets, upscaled so they are readable. Each character is a
-set of 32-px-tall horizontal sheets; each biome is a tileset.
+set of 32-px-tall horizontal sheets; each biome is a tileset; each powerup has a
+pickup icon and (some) a player form.
 
 | Asset | What it is |
 | --- | --- |
@@ -54,6 +55,14 @@ set of 32-px-tall horizontal sheets; each biome is a tileset.
 | ![matryoshka_idle_medium](images/matryoshka_idle_medium.png) | `matryoshka_idle_medium` — a third, with a `medium` form |
 | ![skinny_palette](images/skinny_palette.png) | `skinny_palette` — the 32×32 recolour palette |
 | ![streets_spritesheet](images/streets_spritesheet.png) | `streets_spritesheet` — a biome tileset (128×128) |
+| ![bunker_spritesheet](images/bunker_spritesheet.png) | `bunker_spritesheet` — a biome tileset (256×128) |
+| ![tank_powerup](images/tank_powerup.png) | `tank_powerup` — the Tank powerup pickup icon |
+| ![tank_idle](images/tank_idle.png) | `tank_idle` — the Tank powerup **form** (a 64-px-tall sheet) |
+| ![bee_idle_small](images/bee_idle_small.png) | `bee_idle_small` — the Beehive powerup form |
+
+Full sets live under [`examples/assets/game/`](../examples/assets/game/):
+`skinny/`, `gopnik/`, `matryoshka/` (characters), `biomes/` (tilesets) and
+`abilities/` (powerups, projectiles, forms).
 
 They were pulled out with **UnityPy** (a pure-Python Unity asset reader). The
 exporter works like this:
