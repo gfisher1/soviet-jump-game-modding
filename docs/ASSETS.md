@@ -3,6 +3,10 @@
 How *Soviet Jump Game* stores its art, how to look at the game's own assets, and
 how to swap in your own.
 
+> **Asset notice:** the game art shown below is the property of the game's rights
+> holders, included **for documentation only** and **not** under this repo's MIT
+> licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
+
 ## 1. Where the art lives
 
 The game is a Unity 2019.4.10f1 build. All art is packed into the Unity asset

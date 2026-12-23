@@ -4,6 +4,10 @@ This walks through how a character works in *Soviet Jump Game*, using the game's
 **own extracted sprites** as the reference, then shows how to swap one out for your
 own art.
 
+> **Asset notice:** the game art shown below is the property of the game's rights
+> holders, included **for documentation only** and **not** under this repo's MIT
+> licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
+
 The extracted game assets live in
 [`examples/assets/game/`](../examples/assets/game/):
 
@@ -134,6 +138,11 @@ That is why the same sprite sheet can appear in many colours.
 Say you want your own character in place of Skinny. The game looks up the skin by
 `PlayfabItemId`, so the cleanest swap is to **register a new `PlayerSkinAsset`**
 built from your own sheets, using the game's files as the template.
+
+> **Verified in-game:** replacing a character's textures changes the player. Swapping
+> Skinny's sheets for another character's (same size, same palette codes) makes the
+> player render the new art — see the before/after in
+> [`WALKTHROUGH.md`](WALKTHROUGH.md#part-3--walkthrough-2-add-a-character).
 
 ### Step 1 — copy the game's sheets as a template
 

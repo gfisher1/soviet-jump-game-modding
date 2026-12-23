@@ -5,6 +5,10 @@ the user-facing companion to the companion project: it explains the mod
 stack, shows how to build and package a mod, and ships **agent skills** that walk a
 coding agent through the whole workflow.
 
+> **Licensing:** our code and docs are **MIT**; the game's own assets shown in the
+> documentation (`examples/assets/game/`, `docs/images/`) are **not** — they are the
+> game's property, included for documentation only. See [`NOTICE.md`](NOTICE.md).
+
 ## The mod stack
 
 ```
@@ -45,6 +49,12 @@ And a map is a biome tileset:
 
 ![streets_spritesheet — a biome tileset](docs/images/streets_spritesheet.png)
 
+Both can be swapped out — confirmed in-game (before / after):
+
+![character replacement](docs/images/character_swap.png)
+
+![map replacement](docs/images/map_swap.png)
+
 ## Docs
 
 - [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) — **start here**: step-by-step, zero to a mod
@@ -62,6 +72,9 @@ And a map is a biome tileset:
 
 - [`examples/assets/game/`](examples/assets/game/) — the game's own extracted
   sprites/tilesets, used **for documentation only**
+  - `skinny/`, `gopnik/`, `matryoshka/` — character sheets
+  - `biomes/` — biome tilesets
+  - `abilities/` — powerup pickups, projectiles and charge art
 - [`examples/assets/kenney/`](examples/assets/kenney/) — Kenney's CC0 Platformer
   Characters, as source art to build your own
 - [`examples/tools/make_character_sheet.py`](examples/tools/make_character_sheet.py)
@@ -84,4 +97,12 @@ And a map is a biome tileset:
 
 ## License
 
-MIT. Reverse-engineered for interoperability and preservation, using a legally purchased copy. No game assets included.
+The **code and documentation** in this repo are **MIT** (see [`LICENSE`](LICENSE)).
+
+The **game's own assets** shown in the docs (`examples/assets/game/`,
+`docs/images/`, the screenshot) are **not** MIT — they belong to the game's rights
+holders and are included **for documentation only**. See [`NOTICE.md`](NOTICE.md).
+The Kenney art under `examples/assets/kenney/` is **CC0**.
+
+Reverse-engineered for interoperability and preservation, using a legally purchased copy. **Do not ship game assets inside a
+mod.**

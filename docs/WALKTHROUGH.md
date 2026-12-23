@@ -6,6 +6,10 @@ character, a map and an ability on the same foundation.
 
 Each part ends with a **checkpoint** you can verify before moving on.
 
+> **Asset notice:** screenshots and game art in this guide belong to the game's
+> rights holders and are shown **for documentation only** — not under this repo's
+> MIT licence. See [`../NOTICE.md`](../NOTICE.md).
+
 ---
 
 ## Part 0 — Get the game running
@@ -317,7 +321,15 @@ The full art pipeline is in [`CHARACTERS.md`](CHARACTERS.md). The short version:
    }
    ```
 
-> **Checkpoint 3:** your character appears in the customize screen.
+### Verified: the art swap
+
+Replacing a character's textures really does change the in-game player. Here the
+default Skinny's sheets were swapped for Gopnik's (same size, same palette codes) —
+**before** on the left, **after** on the right:
+
+![character replacement — Skinny (left) replaced with another character's art (right)](images/character_swap.png)
+
+> **Checkpoint 3:** your character's art shows up on the player.
 
 ---
 
@@ -337,7 +349,15 @@ See [`MAPS.md`](MAPS.md). A map is assembled from **biomes**:
    For a whole new map, add the scene name to `TitleData.MapNames` (reflection) and
    load it with `BoltNetwork.LoadScene`.
 
-> **Checkpoint 4:** your map loads in a practice match.
+### Verified: the tileset swap
+
+Repainting a biome tileset really does change the map. Here the biome spritesheets
+were recoloured — **original** on top, **recoloured** underneath (same scene, only
+the tiles changed):
+
+![map replacement — the biome tiles recoloured](images/map_swap.png)
+
+> **Checkpoint 4:** your map's tiles show up in-game.
 
 ---
 
@@ -359,6 +379,16 @@ protected override void OnApiReady()
 For a new *look*, reuse an existing `PlayerPowerup` and supply your own art/palette
 (that is a character task). For new *behaviour*, hook `PlayerMachine` with Harmony
 and keep it server-authoritative.
+
+Abilities are the game's powerups, and their art lives in the build — the pickups
+you see when a block breaks, plus the hat / charge / projectile sprites:
+
+![powerup pickups: baseball, bee, duck, hammer, matryoshka, disguise](images/hammer_powerup.png)
+
+![charge and projectile art](images/bat_charge.png)
+
+The full set is in [`examples/assets/game/abilities/`](../examples/assets/game/abilities/)
+and shown in [`ABILITIES.md`](ABILITIES.md).
 
 > **Checkpoint 5:** your ability activates in a round.
 

@@ -2,6 +2,10 @@
 
 How the game's powerups work, and how to add your own through the API.
 
+> **Asset notice:** the game art shown below is the property of the game's rights
+> holders, included **for documentation only** and **not** under this repo's MIT
+> licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
+
 ## 1. What an ability is
 
 In *Soviet Jump Game* an "ability" is a **powerup** — a temporary transformation
@@ -17,24 +21,40 @@ public enum PlayerPowerup
 
 Each powerup changes the player's **art, palette, hitbox and behaviour**:
 
-| Powerup | Effect |
-| --- | --- |
-| `Normal` | base form |
-| `Super` | powered-up form (`_big` sheets) |
-| `Electric` | electric aura / speed |
-| `Baseball` | bat swing |
-| `Beehive` | throwable beehive |
-| `Bomb` | placeable bomb |
-| `Disguise` | changes appearance |
-| `Duck` | duck form (flap) |
-| `Hammer` | hammer attack |
-| `MatrySmall` / `Matryoshka` | nesting-doll forms |
-| `Tank` | tank form |
+| Powerup | Effect | Pickup art |
+| --- | --- | --- |
+| `Normal` | base form | — |
+| `Super` | powered-up form (`_big` sheets) | — |
+| `Electric` | electric cannon / aura | ![electric](images/electric_cannon_projectile.png) |
+| `Baseball` | bat swing | ![baseball](images/baseball_powerup.png) |
+| `Beehive` | throwable beehive | ![bee](images/bee_powerup.png) |
+| `Bomb` | placeable bomb | ![bomb](images/bomber_hat_powerup.png) |
+| `Disguise` | changes appearance | ![disguise](images/disguise_powerup.png) |
+| `Duck` | duck form (flap) | ![duck](images/duck_powerup.png) |
+| `Hammer` | hammer attack | ![hammer](images/hammer_powerup.png) |
+| `MatrySmall` / `Matryoshka` | nesting-doll forms | ![matry](images/matryoshka_powerup.png) |
+| `Tank` | tank form | — |
 
 The player has **two** powerup slots:
 
 - `CurrentPowerup` — the active form (the `PlayerPowerup` above).
 - `InventoryPowerup` — the item being **held** (or `-1` for none).
+
+### The powerup art in the build
+
+Powerups are real textures in the game's bundle. The pickups (shown above, upscaled)
+are drawn on broken blocks when a powerup drops; the hat/charge/projectile art is
+used while the ability is active:
+
+![hammer](images/hammer_powerup.png)
+![beehive](images/beehive_projectile.png)
+![bat charge](images/bat_charge.png)
+
+The full set is extracted to
+[`examples/assets/game/abilities/`](../examples/assets/game/abilities/) (15
+textures: `baseball_powerup`, `bee_powerup`, `bomber_hat_powerup`,
+`disguise_powerup`, `duck_powerup`, `hammer_powerup`, `matryoshka_powerup`,
+`electric_cannon_projectile`, `beehive_projectile`, `bat_charge`, …).
 
 ## 2. How a powerup is applied
 

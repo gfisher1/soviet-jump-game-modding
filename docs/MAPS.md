@@ -3,6 +3,10 @@
 How a match's map is built in *Soviet Jump Game*, using the game's **own extracted
 biome art** as the reference, then how to swap in your own.
 
+> **Asset notice:** the game art shown below is the property of the game's rights
+> holders, included **for documentation only** and **not** under this repo's MIT
+> licence. Don't ship it in a mod. See [`../NOTICE.md`](../NOTICE.md).
+
 The extracted biome tilesets are in
 [`examples/assets/game/biomes/`](../examples/assets/game/biomes/):
 
@@ -71,6 +75,10 @@ textures) so the same tileset can render in different colour schemes per map.
 Say you want your own art for the Bunker biome. The game references the tileset by
 asset, so the swap is: **re-slice the same atlas with your own tiles**, then rebuild
 the biome's AssetBundle.
+
+> **Verified in-game:** repainting a biome tileset changes the map. Recolouring the
+> biome spritesheets changes the platforms in the running game — see the before/after
+> in [`WALKTHROUGH.md`](WALKTHROUGH.md#part-4--walkthrough-3-add-a-map).
 
 ### Step 1 — copy the game's tileset as a template
 
